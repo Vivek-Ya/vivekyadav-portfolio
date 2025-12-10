@@ -1,13 +1,52 @@
-body {
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  font-family: 'Space Grotesk', 'Poppins', 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #030712;
+  color: #e2e8f0;
+  transition: background 0.6s ease, color 0.6s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --neon-cyan: #22d3ee;
+  --neon-blue: #3b82f6;
+  --neon-green: #22c55e;
+  --space-gray: #0f172a;
+  --slate-900: #0f172a;
+}
+
+body.light-mode {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(14, 165, 233, 0.2), transparent 58%),
+    radial-gradient(circle at 82% 4%, rgba(236, 72, 153, 0.14), transparent 60%),
+    radial-gradient(circle at 12% 88%, rgba(16, 185, 129, 0.12), transparent 62%),
+    linear-gradient(180deg, #fdfcff 0%, #eef7ff 52%, #fff9f5 100%);
+  color: #0f172a;
+}
+
+body.custom-cursor-enabled {
+  cursor: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Orbitron', 'Space Grotesk', sans-serif;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 640px) {
+  body.custom-cursor-enabled {
+    cursor: auto;
+  }
 }
