@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Github, Linkedin, Mail, Phone, ExternalLink, Code, Cloud, Wrench, ArrowLeft, CheckCircle, Briefcase, GraduationCap, BarChart3 } from 'lucide-react';
 
 const navigation = [
@@ -290,6 +290,8 @@ const App = () => {
   const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
   const [activeSection, setActiveSection] = useState('home');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [contactToast, setContactToast] = useState(null);
+  const contactToastTimeoutRef = useRef(null);
 
   useEffect(() => {
     document.body.classList.toggle('light-mode', !darkMode);
@@ -372,6 +374,12 @@ const App = () => {
     };
   }, []);
 
+  useEffect(() => () => {
+    if (contactToastTimeoutRef.current) {
+      clearTimeout(contactToastTimeoutRef.current);
+    }
+  }, []);
+
   const handleProjectClick = (project) => {
     setSelectedProject(project);
     setActiveSection('projects');
@@ -384,6 +392,44 @@ const App = () => {
     requestAnimationFrame(() => {
       document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
     });
+  };
+
+  const showContactToast = (toast) => {
+    if (contactToastTimeoutRef.current) {
+      clearTimeout(contactToastTimeoutRef.current);
+    }
+
+    setContactToast(toast);
+
+    contactToastTimeoutRef.current = window.setTimeout(() => {
+      setContactToast(null);
+    }, 4200);
+  };
+
+  const handleContactSubmit = (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.target);
+    const name = String(formData.get('name') || '').trim();
+    const email = String(formData.get('email') || '').trim();
+    const message = String(formData.get('message') || '').trim();
+    const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!name || !email || !message || !isEmailValid) {
+      showContactToast({
+        variant: 'error',
+        title: 'Double-check your details',
+        message: 'Please share your name, a valid email, and a short message so I can respond.',
+      });
+      return;
+    }
+
+    showContactToast({
+      variant: 'success',
+      title: 'Contact sent successfully',
+      message: 'Thanks for reaching out! I will get back to you shortly.',
+    });
+
+    event.target.reset();
   };
 
   const scrollToSection = (id) => {
@@ -403,6 +449,19 @@ const App = () => {
 
   return (
     <div className={`min-h-screen transition-colors duration-300 ${darkMode ? 'bg-gray-900 text-gray-100' : 'bg-gray-50 text-gray-900'}`}>
+      {contactToast ? (
+        <div className={`contact-toast contact-toast--${contactToast.variant}`} role="status" aria-live="polite">
+          <div className="contact-toast-inner">
+            <span className="contact-toast-icon" aria-hidden="true">
+              {contactToast.variant === 'error' ? '⚠️' : '✨'}
+            </span>
+            <div className="contact-toast-content">
+              <p className="contact-toast-title">{contactToast.title}</p>
+              <p className="contact-toast-message">{contactToast.message}</p>
+            </div>
+          </div>
+        </div>
+      ) : null}
       {showCustomCursor && (
         <div
           className={`custom-cursor ${darkMode ? 'cursor-dark' : 'cursor-light'}`}
@@ -961,7 +1020,7 @@ const App = () => {
                   </div>
                   <div className="contact-pulse" aria-hidden="true" />
                 </div>
-                <form className="contact-form" onSubmit={(event) => event.preventDefault()}>
+                <form className="contact-form" onSubmit={handleContactSubmit}>
                   <label>
                     <span>Name</span>
                     <input type="text" name="name" placeholder="Neo Futurist" />
@@ -2759,6 +2818,115 @@ const App = () => {
 
         .social-link:active {
           transform: scale(0.92);
+        }
+
+        .contact-toast {
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 60;
+          pointer-events: none;
+          animation: toast-fade-in 0.4s ease, toast-fade-out 0.4s ease 3.6s forwards;
+        }
+
+        .contact-toast-inner {
+          display: flex;
+          gap: 1rem;
+          align-items: center;
+          padding: 1.4rem 1.9rem;
+          border-radius: 1.5rem;
+          backdrop-filter: blur(16px);
+        }
+
+        .contact-toast--success .contact-toast-inner {
+          border: 1px solid rgba(56, 189, 248, 0.45);
+          background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(34, 211, 238, 0.32));
+          box-shadow: 0 38px 65px rgba(14, 165, 233, 0.28);
+        }
+
+        .contact-toast--error .contact-toast-inner {
+          border: 1px solid rgba(248, 113, 113, 0.55);
+          background: linear-gradient(135deg, rgba(31, 41, 55, 0.94), rgba(248, 113, 113, 0.22));
+          box-shadow: 0 38px 65px rgba(239, 68, 68, 0.24);
+        }
+
+        body.light-mode .contact-toast--success .contact-toast-inner {
+          background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(224, 247, 250, 0.9));
+          color: #0f172a;
+          border-color: rgba(14, 165, 233, 0.55);
+          box-shadow: 0 38px 65px rgba(148, 197, 253, 0.26);
+        }
+
+        body.light-mode .contact-toast--error .contact-toast-inner {
+          background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(254, 226, 226, 0.92));
+          color: #0f172a;
+          border-color: rgba(248, 113, 113, 0.6);
+          box-shadow: 0 38px 65px rgba(252, 165, 165, 0.22);
+        }
+
+        .contact-toast-icon {
+          font-size: 1.6rem;
+          filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.6));
+        }
+
+        .contact-toast--error .contact-toast-icon {
+          filter: drop-shadow(0 0 12px rgba(248, 113, 113, 0.7));
+        }
+
+        .contact-toast-title {
+          font-size: 0.75rem;
+          letter-spacing: 0.42em;
+          text-transform: uppercase;
+          color: rgba(148, 163, 184, 0.9);
+        }
+
+        .contact-toast--error .contact-toast-title {
+          color: rgba(248, 180, 180, 0.9);
+        }
+
+        .contact-toast-message {
+          margin-top: 0.3rem;
+          font-size: 0.95rem;
+          color: rgba(226, 232, 240, 0.9);
+        }
+
+        .contact-toast--error .contact-toast-message {
+          color: rgba(254, 226, 226, 0.9);
+        }
+
+        body.light-mode .contact-toast-title {
+          color: rgba(71, 85, 105, 0.85);
+        }
+
+        body.light-mode .contact-toast--error .contact-toast-title {
+          color: rgba(185, 28, 28, 0.82);
+        }
+
+        body.light-mode .contact-toast-message {
+          color: rgba(15, 23, 42, 0.8);
+        }
+
+        body.light-mode .contact-toast--error .contact-toast-message {
+          color: rgba(69, 10, 10, 0.75);
+        }
+
+        @keyframes toast-fade-in {
+          from {
+            opacity: 0;
+            transform: translate(-50%, -58%);
+          }
+          to {
+            opacity: 1;
+            transform: translate(-50%, -50%);
+          }
+        }
+
+        @keyframes toast-fade-out {
+          to {
+            opacity: 0;
+            transform: translate(-50%, -42%);
+          }
         }
 
         .futuristic-heading {
