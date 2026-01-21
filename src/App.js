@@ -74,28 +74,99 @@ const projects = [
       image: '🗂️'
     },
     {
-      title: 'Composable Resume Builder (Coming Soon)',
-      description: 'Coming soon — a drag-and-drop resume builder that syncs achievements across formats.',
-      overview: 'This project is currently in design. It will help engineers auto-generate tailored resumes from a single source of truth.',
-      features: [],
-      screens: [],
-      tech: ['Coming Soon'],
-      github: null,
+      title: 'MainFrame — Productivity Dashboard',
+      description: 'Full‑stack productivity dashboard with real‑time activity feeds and goal tracking.',
+      overview:
+        'MainFrame is a modern full‑stack app that helps users track activities, set goals, and visualize progress in real time. The backend (Spring Boot) supports dev H2 and production MySQL profiles, secure Google OAuth2 sign‑in, and JWT sessions; the frontend (Vite + React + TypeScript) delivers a responsive Tailwind UI with WebSocket live updates. The project is development and deployment ready with Docker, actuator metrics, and secret‑scanning hygiene.',
+      features: [
+        'Real‑time activity feed via STOMP over SockJS (WebSocket fallback)',
+        'Goals workspace with progress history, streaks, and milestone detection',
+        'Google OAuth2 + JWT authentication and role-based access',
+        'H2 dev profile and MySQL production profile (config via environment variables)',
+        'Typed API client (Axios + TypeScript) and resilient error handling',
+        'Actuator endpoints and Prometheus metrics for observability',
+        'Environment templating (.env.example) and .gitignore/secret scanning hygiene',
+        'Dockerfile + docker‑compose for simple local deployment'
+      ],
+      screens: [
+        {
+          image: '/screenshots/mainframe/dashboard.png',
+          alt: 'Main dashboard with productivity score and trends',
+          title: 'Dashboard',
+          description: 'Overview of productivity score, activity breakdown, RPG stat bar, and recent trends.'
+        },
+        {
+          image: '/screenshots/mainframe/live-feed.png',
+          alt: 'Live activity feed',
+          title: 'Live Activity Feed',
+          description: 'Real‑time feed of user activities delivered via WebSockets (STOMP over SockJS).'
+        },
+        {
+          image: '/screenshots/mainframe/goals-workspace.png',
+          alt: 'Goals workspace and progress',
+          title: 'Goals Workspace',
+          description: 'Create, update, and backfill goals; view progress, streaks, and milestones.'
+        },
+        {
+          image: '/screenshots/mainframe/profile-settings.png',
+          alt: 'Profile and settings',
+          title: 'Profile & Settings',
+          description: 'User profile, avatar upload, quiet hours, and integrations configuration.'
+        }
+      ],
+      tech: [
+        'React',
+        'TypeScript',
+        'Vite',
+        'Tailwind CSS',
+        'Spring Boot',
+        'Java 17',
+        'Maven',
+        'H2 (dev)',
+        'MySQL (prod)',
+        'JWT',
+        'OAuth2 (Google)',
+        'STOMP / SockJS (WebSockets)',
+        'Lombok',
+        'HikariCP',
+        'Prometheus / Spring Actuator',
+        'Docker'
+      ],
+      github: 'https://github.com/Vivek-Ya/MainFrame',
       live: null,
-      image: '🚧',
-      comingSoon: true
+      image: '🧭'
     },
     {
-      title: 'AI Interview Copilot (Coming Soon)',
-      description: 'Coming soon — practice behavioral and technical interviews with an adaptive AI coach.',
-      overview: 'Currently prototyping prompts and scoring. Expect deep question banks, sentiment analysis, and tailored feedback loops.',
-      features: [],
-      screens: [],
-      tech: ['Coming Soon'],
-      github: null,
+      title: 'MainFrame — Local Dev / Quickstart',
+      description: 'Local development profile and deployment helpers for MainFrame.',
+      overview:
+        'This companion entry documents how to run MainFrame locally and in containers. It emphasizes the dev profile (H2 DB), environment variable usage, and included Docker/Docker Compose support to help reviewers try the app quickly.',
+      features: [
+        "Single‑command local dev with ./mvnw spring-boot:run (dev profile uses H2)",
+        'Frontend dev server via Vite at http://localhost:5173',
+        'Dockerfile(s) and docker-compose.yml for containerized backend + frontend',
+        '.env.example template and .gitignore entries for secret safety',
+        'Prometheus metrics and actuator endpoints for observability during testing'
+      ],
+      screens: [
+        {
+          image: '/screenshots/mainframe/local-setup-terminal.png',
+          alt: 'Terminal showing local dev servers',
+          title: 'Local Dev Servers',
+          description: 'Backend running on 8080 (dev profile) and frontend on 5173 (Vite).'
+        }
+      ],
+      tech: [
+        'Spring Boot (dev: H2)',
+        'Vite (dev server)',
+        'Docker & docker‑compose',
+        'Maven wrapper',
+        'Environment variables (.env)',
+        'Prometheus / Actuator'
+      ],
+      github: 'https://github.com/Vivek-Ya/MainFrame',
       live: null,
-      image: '🤖',
-      comingSoon: true
+      image: '⚙️'
     }
   ];
 
